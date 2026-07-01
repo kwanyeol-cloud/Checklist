@@ -10,11 +10,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-    /* ===== Theme System (Park Systems style) ===== */
     :root {
         --brand-blue-deep: #0b4393;
         --brand-blue-light: #00a2e8;
-
         --bg-app: radial-gradient(circle at 10% 20%, rgba(240, 244, 250, 1) 0%, rgba(220, 230, 245, 1) 90.1%);
         --bg-card: rgba(255, 255, 255, 0.85);
         --border-card: rgba(255, 255, 255, 0.6);
@@ -36,7 +34,6 @@
         --card-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
         --danger: #ef4444;
         --amber: #f59e0b;
-
         --border-radius-lg: 16px;
         --border-radius-md: 10px;
         --border-radius-sm: 6px;
@@ -44,7 +41,6 @@
         --font-heading: 'Outfit', 'Inter', sans-serif;
         --font-body: 'Inter', sans-serif;
     }
-
     [data-theme="dark"] {
         --bg-app: radial-gradient(circle at 10% 20%, #080b11 0%, #111827 90%);
         --bg-card: rgba(17, 24, 39, 0.8);
@@ -65,41 +61,28 @@
         --btn-secondary-hover-bg: #4b5563;
         --card-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.1);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
         font-family: var(--font-body);
         background: var(--bg-app);
         color: var(--text-primary);
         min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
+        display: flex; justify-content: center; align-items: flex-start;
         padding: 2rem 1rem;
         transition: var(--transition-smooth);
         background-attachment: fixed;
     }
-
     .app-container { width: 100%; max-width: 820px; position: relative; }
-
     .header-controls { display: flex; align-items: center; gap: 0.6rem; }
-
     .control-btn {
         background: var(--input-bg);
         border: 1px solid var(--input-border);
         color: var(--text-primary);
-        width: 2.75rem;
-        height: 2.75rem;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        transition: var(--transition-smooth);
-        position: relative;
+        width: 2.75rem; height: 2.75rem;
+        border-radius: 50%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        transition: var(--transition-smooth); position: relative;
     }
     .control-btn:hover {
         transform: translateY(-2px) scale(1.05);
@@ -110,66 +93,34 @@
     .control-btn:active { transform: translateY(0) scale(0.95); }
     .control-btn i { width: 1.25rem; height: 1.25rem; }
     .control-btn.active { border-color: var(--brand-blue-light); color: var(--brand-blue-light); background: var(--item-hover-bg); }
-    /* token-set green dot on settings button */
-    .control-btn .dot {
-        position: absolute; top: 6px; right: 6px;
-        width: 8px; height: 8px; border-radius: 50%;
-        background: #10b981; display: none;
-        box-shadow: 0 0 0 2px var(--bg-card);
-    }
-    .control-btn.token-set .dot { display: block; }
-
     .sun-icon { display: block; }
     .moon-icon { display: none; }
     [data-theme="dark"] .sun-icon { display: none; }
     [data-theme="dark"] .moon-icon { display: block; }
-
     .form-card {
         background: var(--bg-card);
         border: 1px solid var(--border-card);
         border-radius: var(--border-radius-lg);
         box-shadow: var(--card-shadow);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        padding: 3rem;
-        transition: var(--transition-smooth);
-        overflow: hidden;
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        padding: 3rem; transition: var(--transition-smooth); overflow: hidden;
     }
-
-    .form-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 2rem;
-        margin-bottom: 1.5rem;
-    }
-    .brand-logo {
-        max-height: 55px;
-        width: auto;
-        object-fit: contain;
-        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
-    }
+    .form-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-bottom: 1.5rem; }
+    .brand-logo { max-height: 55px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05)); }
     [data-theme="dark"] .brand-logo { filter: drop-shadow(0 2px 10px rgba(255,255,255,0.05)); }
-
     .header-title-section h1 {
         font-family: var(--font-heading);
-        font-size: 2.25rem;
-        font-weight: 800;
-        margin-bottom: 0.75rem;
-        letter-spacing: -0.025em;
+        font-size: 2.25rem; font-weight: 800;
+        margin-bottom: 0.75rem; letter-spacing: -0.025em;
         background: linear-gradient(135deg, var(--brand-blue-deep) 30%, var(--brand-blue-light) 90%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     [data-theme="dark"] .header-title-section h1 {
         background: linear-gradient(135deg, #ffffff 40%, var(--brand-blue-light) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .subtitle { font-size: 0.95rem; color: var(--text-primary); font-weight: 500; line-height: 1.5; }
-
     .header-divider { border: none; height: 1px; background: var(--divider); margin: 1.5rem 0 2rem 0; }
-
     .progress-wrap { margin-bottom: 2rem; }
     .progress-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
     .progress-head .label {
@@ -184,76 +135,51 @@
         background: linear-gradient(135deg, var(--brand-blue-light) 0%, var(--brand-blue-deep) 100%);
         transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     .section-banner {
-        background: var(--banner-bg);
-        color: var(--banner-text);
+        background: var(--banner-bg); color: var(--banner-text);
         padding: 0.5rem 1rem;
-        font-family: var(--font-heading);
-        font-weight: 700; font-size: 0.9rem;
+        font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem;
         text-transform: uppercase; letter-spacing: 0.05em;
         border-radius: var(--border-radius-sm);
         margin-bottom: 1.25rem;
         border-left: 3px solid var(--brand-blue-light);
         display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     }
-    .banner-status { font-size: 0.7rem; letter-spacing: 0.04em; font-weight: 600; text-transform: none; display: flex; align-items: center; gap: 0.35rem; }
-    .banner-status.dirty { color: var(--amber); }
-    .banner-status.synced { color: var(--text-muted); }
+    .banner-status { font-size: 0.7rem; letter-spacing: 0.04em; font-weight: 600; text-transform: none; display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    .banner-status.live { color: #10b981; }
+    .banner-status.local { color: var(--amber); }
     .banner-status i { width: 0.9rem; height: 0.9rem; }
-
+    .banner-status .live-dot {
+        width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+        box-shadow: 0 0 0 0 rgba(16,185,129,0.6); animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5);} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0);} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0);} }
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-
     .check-item {
-        display: flex;
-        align-items: center;
-        gap: 0.9rem;
+        display: flex; align-items: center; gap: 0.9rem;
         padding: 0.9rem 1rem;
         background: var(--input-bg);
         border: 1.5px solid var(--input-border);
         border-radius: var(--border-radius-md);
-        cursor: pointer;
-        user-select: none;
+        cursor: pointer; user-select: none;
         transition: var(--transition-smooth);
     }
-    .check-item:hover {
-        border-color: var(--brand-blue-light);
-        background: var(--item-hover-bg);
-        box-shadow: 0 0 0 3px var(--input-focus-ring);
-    }
+    .check-item:hover { border-color: var(--brand-blue-light); background: var(--item-hover-bg); box-shadow: 0 0 0 3px var(--input-focus-ring); }
     .check-item input.chk { position: absolute; opacity: 0; height: 0; width: 0; }
-
-    .check-num {
-        flex-shrink: 0; width: 1.6rem;
-        font-family: var(--font-heading);
-        font-weight: 700; font-size: 0.85rem;
-        color: var(--text-muted); text-align: center;
-    }
-
+    .check-num { flex-shrink: 0; width: 1.6rem; font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
     .checkmark {
-        flex-shrink: 0; position: relative;
-        height: 1.35rem; width: 1.35rem;
-        background-color: var(--input-bg);
-        border: 1.5px solid var(--input-border);
-        border-radius: 5px;
-        transition: var(--transition-smooth);
+        flex-shrink: 0; position: relative; height: 1.35rem; width: 1.35rem;
+        background-color: var(--input-bg); border: 1.5px solid var(--input-border);
+        border-radius: 5px; transition: var(--transition-smooth);
     }
-    .checkmark:after {
-        content: ""; position: absolute; display: none;
-        left: 7px; top: 3px; width: 4px; height: 9px;
-        border: solid white; border-width: 0 2px 2px 0;
-        transform: rotate(45deg);
-    }
+    .checkmark:after { content: ""; position: absolute; display: none; left: 7px; top: 3px; width: 4px; height: 9px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .check-item input.chk:checked ~ .checkmark { background-color: #10b981; border-color: #10b981; }
     .check-item input.chk:checked ~ .checkmark:after { display: block; }
-
     .check-label { flex-grow: 1; font-size: 0.95rem; font-weight: 500; color: var(--text-primary); line-height: 1.45; }
     .check-label .hint { display: block; font-size: 0.78rem; font-weight: 400; color: var(--text-muted); margin-top: 0.15rem; }
-
     .check-item.done { background: var(--item-done-bg); border-color: rgba(16, 185, 129, 0.4); }
     .check-item.done .check-label .title-text { color: var(--text-muted); text-decoration: line-through; }
     .check-item.done .check-num { color: #10b981; }
-
     .row-actions { display: none; gap: 0.4rem; flex-shrink: 0; }
     body.editing .row-actions { display: flex; }
     body.editing .check-item { cursor: default; }
@@ -262,116 +188,74 @@
         background: transparent; border: 1px solid var(--input-border);
         color: var(--text-muted); width: 2rem; height: 2rem;
         border-radius: var(--border-radius-sm); cursor: pointer;
-        display: flex; align-items: center; justify-content: center;
-        transition: var(--transition-smooth);
+        display: flex; align-items: center; justify-content: center; transition: var(--transition-smooth);
     }
     .icon-btn i { width: 1rem; height: 1rem; }
     .icon-btn:hover { border-color: var(--brand-blue-light); color: var(--brand-blue-light); }
     .icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
-
     .add-row {
-        display: none;
-        margin-top: 0.6rem; width: 100%;
+        display: none; margin-top: 0.6rem; width: 100%;
         padding: 0.85rem 1rem;
-        border: 1.5px dashed var(--input-border);
-        background: transparent;
-        border-radius: var(--border-radius-md);
-        color: var(--text-muted);
+        border: 1.5px dashed var(--input-border); background: transparent;
+        border-radius: var(--border-radius-md); color: var(--text-muted);
         font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem;
-        cursor: pointer; gap: 0.5rem;
-        align-items: center; justify-content: center;
+        cursor: pointer; gap: 0.5rem; align-items: center; justify-content: center;
         transition: var(--transition-smooth);
     }
     .add-row i { width: 1.1rem; height: 1.1rem; }
     body.editing .add-row { display: flex; }
     .add-row:hover { border-color: var(--brand-blue-light); color: var(--brand-blue-light); background: var(--item-hover-bg); }
-
     .section-divider { border: none; height: 1px; background: var(--divider); margin: 2rem 0; }
     .actions { display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; }
     .actions .left-group { margin-right: auto; display: flex; gap: 0.75rem; flex-wrap: wrap; }
-
     .btn {
-        font-family: var(--font-heading);
-        font-weight: 700; font-size: 0.9rem;
-        padding: 0.75rem 1.4rem;
-        border-radius: var(--border-radius-md);
+        font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem;
+        padding: 0.75rem 1.4rem; border-radius: var(--border-radius-md);
         cursor: pointer; border: none; outline: none;
-        display: flex; align-items: center; gap: 0.5rem;
-        transition: var(--transition-smooth);
+        display: flex; align-items: center; gap: 0.5rem; transition: var(--transition-smooth);
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn i { width: 1.05rem; height: 1.05rem; }
     .btn-primary { background: var(--btn-primary-bg); color: #fff; }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11, 67, 147, 0.3); opacity: 0.95; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11, 67, 147, 0.3); opacity: 0.95; }
     .btn-primary:active { transform: translateY(0); box-shadow: none; }
     .btn-secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
-    .btn-secondary:hover:not(:disabled) { background: var(--btn-secondary-hover-bg); }
+    .btn-secondary:hover { background: var(--btn-secondary-hover-bg); }
     .btn-edit-only { display: none; }
     body.editing .btn-edit-only { display: flex; }
     body.editing .btn-hide-on-edit { display: none; }
-    .spinner {
-        width: 1.05rem; height: 1.05rem;
-        border: 2px solid rgba(255,255,255,0.35);
-        border-top-color: #fff; border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .page-footer {
-        display: flex; justify-content: space-between; align-items: center;
-        margin-top: 2rem; font-size: 0.75rem; color: var(--text-muted); gap: 1rem; flex-wrap: wrap;
-    }
+    .page-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; font-size: 0.75rem; color: var(--text-muted); gap: 1rem; flex-wrap: wrap; }
     .link-styled { color: var(--brand-blue-light); text-decoration: none; font-weight: 600; }
     .link-styled:hover { text-decoration: underline; }
-
-    /* ===== Modals ===== */
     .modal-backdrop {
-        position: fixed; inset: 0;
-        background: rgba(15, 23, 42, 0.4);
+        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4);
         backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        display: none; align-items: center; justify-content: center;
-        z-index: 100; padding: 1rem;
+        display: none; align-items: center; justify-content: center; z-index: 100; padding: 1rem;
     }
     .modal-backdrop.show { display: flex; }
     .modal-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-card);
+        background: var(--bg-card); border: 1px solid var(--border-card);
         border-radius: var(--border-radius-lg);
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        width: 100%; max-width: 500px; padding: 2rem;
+        width: 100%; max-width: 480px; padding: 2rem;
     }
     .modal-card h2 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; }
     .field { margin-bottom: 1.1rem; }
-    .field label {
-        display: block; font-size: 0.8rem; font-weight: 600;
-        color: var(--text-secondary); margin-bottom: 0.4rem;
-        text-transform: uppercase; letter-spacing: 0.03em;
-    }
-    .field input, .field textarea {
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .field input {
         width: 100%; padding: 0.75rem 0.9rem;
-        font-family: var(--font-body); font-size: 0.95rem;
-        color: var(--text-primary); background: var(--input-bg);
-        border: 1.5px solid var(--input-border); border-radius: var(--border-radius-md);
-        outline: none; transition: var(--transition-smooth);
+        font-family: var(--font-body); font-size: 0.95rem; color: var(--text-primary);
+        background: var(--input-bg); border: 1.5px solid var(--input-border);
+        border-radius: var(--border-radius-md); outline: none; transition: var(--transition-smooth);
     }
-    .field input:focus, .field textarea:focus {
-        border-color: var(--brand-blue-light);
-        box-shadow: 0 0 0 4px var(--input-focus-ring);
-    }
-    .field .help { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; }
+    .field input:focus { border-color: var(--brand-blue-light); box-shadow: 0 0 0 4px var(--input-focus-ring); }
     .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
-    .modal-footer .left { margin-right: auto; }
-
-    /* ===== Toast ===== */
     .toast-container { position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 0.75rem; z-index: 1000; }
     .toast {
         background: var(--bg-card); border: 1px solid var(--border-card);
-        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-        border-radius: var(--border-radius-md);
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-radius: var(--border-radius-md);
         padding: 0.85rem 1.1rem; display: flex; align-items: center; gap: 0.6rem;
         color: var(--text-primary); font-size: 0.85rem; font-weight: 500;
-        min-width: 260px; max-width: 380px;
-        border-left: 4px solid var(--brand-blue-light);
+        min-width: 260px; max-width: 380px; border-left: 4px solid var(--brand-blue-light);
         backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         animation: toastIn 0.3s cubic-bezier(0.16,1,0.3,1) forwards;
     }
@@ -380,7 +264,6 @@
     .toast.error { border-left-color: var(--danger); } .toast.error i { color: var(--danger); }
     .toast.warning { border-left-color: var(--amber); } .toast.warning i { color: var(--amber); }
     @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
     @media (max-width: 600px) {
         .form-card { padding: 2rem 1.5rem; }
         .form-header { flex-direction: column-reverse; align-items: stretch; gap: 1.25rem; }
@@ -391,7 +274,6 @@
         .page-footer { flex-direction: column; gap: 0.75rem; text-align: center; }
         .toast-container { left: 1rem; right: 1rem; bottom: 1rem; }
     }
-
     @media print {
         body { background: #fff; padding: 0; }
         .header-controls, .actions, .row-actions, .add-row, .toast-container, .theme-note, .banner-status { display: none !important; }
@@ -407,15 +289,8 @@
                     <img src="assets/park_systems_logo.png" alt="Park Systems Logo" class="brand-logo" onerror="this.src='https://via.placeholder.com/200x70?text=Park+Systems'">
                 </div>
                 <div class="header-controls">
-                    <button id="refresh-btn" class="control-btn" title="새로고침 (최신 내용 가져오기)" aria-label="새로고침">
-                        <i data-lucide="refresh-cw"></i>
-                    </button>
                     <button id="edit-toggle" class="control-btn" title="편집 모드" aria-label="편집 모드">
                         <i data-lucide="pencil"></i>
-                    </button>
-                    <button id="settings-btn" class="control-btn" title="GitHub 저장 설정 (토큰)" aria-label="설정">
-                        <i data-lucide="key-round"></i>
-                        <span class="dot"></span>
                     </button>
                     <button id="theme-toggle" class="control-btn" title="다크/라이트 모드 전환" aria-label="Toggle theme">
                         <i data-lucide="sun" class="sun-icon"></i>
@@ -443,7 +318,7 @@
 
             <div class="section-banner">
                 <span>검수 항목</span>
-                <span class="banner-status synced" id="banner-status"></span>
+                <span class="banner-status" id="banner-status"></span>
             </div>
 
             <ul class="checklist" id="checklist"></ul>
@@ -456,20 +331,17 @@
                     <button type="button" class="btn btn-secondary btn-hide-on-edit" id="btn-reset">
                         <i data-lucide="rotate-ccw"></i> 체크 초기화
                     </button>
-                    <button type="button" class="btn btn-secondary btn-edit-only" id="btn-discard">
-                        <i data-lucide="undo-2"></i> 변경 취소
-                    </button>
                 </div>
                 <button type="button" class="btn btn-secondary btn-hide-on-edit" id="btn-print">
                     <i data-lucide="printer"></i> 인쇄 / PDF
                 </button>
-                <button type="button" class="btn btn-primary btn-edit-only" id="btn-publish">
-                    <i data-lucide="cloud-upload"></i> GitHub에 저장
+                <button type="button" class="btn btn-primary btn-edit-only" id="btn-done-edit">
+                    <i data-lucide="check"></i> 편집 완료
                 </button>
             </div>
 
             <footer class="page-footer">
-                <span class="theme-note">항목을 저장하면 GitHub에 커밋되어 모든 팀원에게 공유됩니다. 체크 상태는 개인 브라우저에만 저장됩니다.</span>
+                <span class="theme-note" id="mode-note"></span>
                 <span>Copyright &copy; <span id="current-year">2026</span> Park Systems Corp.</span>
             </footer>
         </main>
@@ -494,51 +366,43 @@
         </div>
     </div>
 
-    <!-- Settings (token) modal -->
-    <div class="modal-backdrop" id="settings-modal">
-        <div class="modal-card">
-            <h2>GitHub 저장 설정</h2>
-            <div class="field">
-                <label for="f-token">Personal Access Token</label>
-                <input type="password" id="f-token" placeholder="github_pat_... 또는 ghp_..." autocomplete="off">
-                <span class="help">
-                    항목을 GitHub에 저장하려면 쓰기 권한 토큰이 필요합니다.
-                    토큰은 <strong>이 브라우저에만</strong> 저장되며 서버·저장소에는 올라가지 않습니다.<br>
-                    <a class="link-styled" href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">토큰 만들기 →</a>
-                    (Fine-grained → Repository access: <code>Checklist</code> → Permissions: <strong>Contents: Read and write</strong>)
-                </span>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary left" id="token-clear">토큰 삭제</button>
-                <button type="button" class="btn btn-secondary" id="settings-cancel">닫기</button>
-                <button type="button" class="btn btn-primary" id="token-save"><i data-lucide="check"></i> 저장</button>
-            </div>
-        </div>
-    </div>
-
     <div class="toast-container" id="toast-container"></div>
 
-    <script>
-    /* ============================================================
-       설정: GitHub 저장소 정보 (본인 계정/저장소에 맞게)
-       ============================================================ */
-    const GH = { owner: 'kwanyeol-cloud', repo: 'Checklist', branch: 'main', path: 'checklist.json' };
-    const API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const STATE_KEY = 'ps-checklist-checks';   // { id: bool } — 개인 체크 상태
-    const TOKEN_KEY = 'ps-gh-token';           // GitHub 토큰 (이 브라우저 전용)
-    const POLL_MS = 60000;                      // 자동 새로고침 주기
+    /* ============================================================
+       ▼▼▼ Firebase 설정 — 아래 값을 본인 프로젝트 값으로 교체 ▼▼▼
+       Firebase 콘솔 → 프로젝트 설정 → "내 앱"(웹앱)에서 복사.
+       (이 값들은 비밀이 아니며 공개돼도 안전합니다.)
+       databaseURL 이 반드시 포함돼야 합니다(Realtime Database).
+       ============================================================ */
+    const firebaseConfig = {
+        apiKey: "PASTE_API_KEY",
+        authDomain: "PASTE.firebaseapp.com",
+        databaseURL: "https://PASTE-default-rtdb.firebaseio.com",
+        projectId: "PASTE",
+        storageBucket: "PASTE.appspot.com",
+        messagingSenderId: "PASTE",
+        appId: "PASTE"
+    };
+    const DB_PATH = 'checklist'; // Realtime Database 상의 저장 위치
+    /* ============================================================ */
+
+    const configured = !JSON.stringify(firebaseConfig).includes('PASTE');
+
+    const STATE_KEY = 'ps-checklist-checks';   // 개인 체크 상태
+    const LOCAL_KEY = 'ps-checklist-local';    // Firebase 미설정 시 로컬 저장
 
     let data = { title: '문서 검수 체크리스트', subtitle: '', items: [] };
-    let currentSha = null;      // 커밋에 필요한 파일 sha
     let checks = {};
-    let dirty = false;          // 저장 안 된 로컬 편집 여부
     let editIndex = null;
-    let pollTimer = null;
+    let dbRef = null;       // Firebase 참조
+    let applyingRemote = false;
 
     const $ = (id) => document.getElementById(id);
     const checklistEl = $('checklist');
-
     lucide.createIcons();
 
     // ---------- Toast ----------
@@ -562,15 +426,10 @@
         else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('ps-theme', 'dark'); }
     });
 
-    // ---------- Token ----------
-    const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
-    function reflectTokenState() { $('settings-btn').classList.toggle('token-set', !!getToken()); }
-
     // ---------- Checks (개인) ----------
     function saveChecks() { localStorage.setItem(STATE_KEY, JSON.stringify(checks)); }
     function loadChecks() { try { checks = JSON.parse(localStorage.getItem(STATE_KEY)) || {}; } catch (e) { checks = {}; } }
 
-    // ---------- id 생성 ----------
     function makeId(title) {
         const base = (title || 'item').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'item';
         let id = base, n = 2;
@@ -578,13 +437,18 @@
         return id;
     }
 
-    // ---------- 상태 표시 ----------
-    function setDirty(v) {
-        dirty = v;
+    function setStatus() {
         const el = $('banner-status');
-        if (v) { el.className = 'banner-status dirty'; el.innerHTML = '<i data-lucide="circle-dot"></i> 저장 안 된 변경'; }
-        else   { el.className = 'banner-status synced'; el.innerHTML = '<i data-lucide="cloud"></i> GitHub와 동기화됨'; }
-        lucide.createIcons({ nameAttr: 'data-lucide' });
+        if (configured) {
+            el.className = 'banner-status live';
+            el.innerHTML = '<span class="live-dot"></span> 실시간 공유 중';
+            $('mode-note').textContent = '항목 변경은 즉시 모든 팀원에게 실시간 반영됩니다. 체크 상태는 개인 브라우저에만 저장됩니다.';
+        } else {
+            el.className = 'banner-status local';
+            el.innerHTML = '<i data-lucide="hard-drive"></i> 로컬 모드 (공유 안 됨)';
+            $('mode-note').textContent = 'Firebase 미설정 상태입니다. index.html 상단에 Firebase 설정을 넣으면 실시간 공유가 켜집니다.';
+            lucide.createIcons({ nameAttr: 'data-lucide' });
+        }
     }
 
     // ---------- Render ----------
@@ -611,10 +475,8 @@
                 '</span>';
             label.querySelector('.title-text').textContent = item.title;
             if (item.hint) label.querySelector('.hint').textContent = item.hint;
-
             const chk = label.querySelector('.chk');
             chk.addEventListener('change', () => { checks[item.id] = chk.checked; saveChecks(); updateProgress(); });
-
             label.querySelectorAll('.icon-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault(); e.stopPropagation();
@@ -645,19 +507,30 @@
         document.title = data.title + ' | Park Systems';
     }
 
+    // ---------- 저장(공유) ----------
+    function persist() {
+        applyMeta(); render();
+        const payload = { title: data.title, subtitle: data.subtitle, items: data.items };
+        if (configured && dbRef) {
+            set(dbRef, payload).catch(err => toast('저장 실패: ' + err.message, 'error'));
+        } else {
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(payload));
+        }
+    }
+
     // ---------- 편집 동작 ----------
     function moveItem(idx, dir) {
         const t = idx + dir;
         if (t < 0 || t >= data.items.length) return;
         const [it] = data.items.splice(idx, 1);
         data.items.splice(t, 0, it);
-        setDirty(true); render();
+        persist();
     }
     function deleteItem(idx) {
         const it = data.items[idx];
         if (!confirm('"' + it.title + '" 항목을 삭제할까요?')) return;
         data.items.splice(idx, 1);
-        setDirty(true); render();
+        persist();
     }
 
     // ---------- 항목 모달 ----------
@@ -679,207 +552,102 @@
         if (!title) { toast('항목 내용을 입력하세요.', 'error'); return; }
         if (editIndex === null) data.items.push({ id: makeId(title), title, hint });
         else { data.items[editIndex].title = title; data.items[editIndex].hint = hint; }
-        setDirty(true); render(); closeItemModal();
+        closeItemModal();
+        persist();
     });
     $('f-title').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('item-save').click(); });
     $('f-hint').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('item-save').click(); });
 
-    // ---------- 설정(토큰) 모달 ----------
-    $('settings-btn').addEventListener('click', () => {
-        $('f-token').value = getToken();
-        $('settings-modal').classList.add('show');
-    });
-    $('settings-cancel').addEventListener('click', () => $('settings-modal').classList.remove('show'));
-    $('settings-modal').addEventListener('click', (e) => { if (e.target === $('settings-modal')) $('settings-modal').classList.remove('show'); });
-    $('token-save').addEventListener('click', () => {
-        const t = $('f-token').value.trim();
-        if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY);
-        reflectTokenState();
-        $('settings-modal').classList.remove('show');
-        toast(t ? '토큰을 저장했습니다.' : '토큰을 비웠습니다.', 'success');
-    });
-    $('token-clear').addEventListener('click', () => {
-        localStorage.removeItem(TOKEN_KEY); $('f-token').value = ''; reflectTokenState();
-        toast('토큰을 삭제했습니다.', 'success');
-    });
-
     // ---------- 툴바 ----------
     $('btn-add').addEventListener('click', () => openItemModal(null));
-    $('edit-toggle').addEventListener('click', toggleEdit);
-    function toggleEdit() {
+    $('edit-toggle').addEventListener('click', () => {
         const on = !document.body.classList.contains('editing');
         document.body.classList.toggle('editing', on);
         $('edit-toggle').classList.toggle('active', on);
-    }
+    });
+    $('btn-done-edit').addEventListener('click', () => {
+        document.body.classList.remove('editing');
+        $('edit-toggle').classList.remove('active');
+    });
     $('btn-reset').addEventListener('click', () => {
         data.items.forEach(it => checks[it.id] = false);
         saveChecks(); render();
     });
     $('btn-print').addEventListener('click', () => window.print());
-    $('btn-discard').addEventListener('click', async () => {
-        if (dirty && !confirm('저장하지 않은 변경 내용을 버리고 GitHub 최신 내용으로 되돌릴까요?')) return;
-        await loadFromGitHub(true);
-        setDirty(false);
-        toast('GitHub 최신 내용으로 되돌렸습니다.', 'success');
-    });
 
-    // ---------- GitHub 읽기/쓰기 ----------
-    function ghHeaders(withAuth) {
-        const h = { 'Accept': 'application/vnd.github+json' };
-        const t = getToken();
-        if (withAuth && t) h['Authorization'] = 'Bearer ' + t;
-        return h;
-    }
-    function b64ToUtf8(b64) {
-        const bin = atob(b64.replace(/\n/g, ''));
-        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-        return new TextDecoder('utf-8').decode(bytes);
-    }
-    function utf8ToB64(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = '';
-        bytes.forEach(b => bin += String.fromCharCode(b));
-        return btoa(bin);
-    }
+    // ---------- 데이터 정규화 ----------
     function ingest(json) {
         data.title = json.title || data.title;
         data.subtitle = json.subtitle || data.subtitle;
         data.items = (json.items || []).map(it => ({ id: it.id || makeId(it.title), title: it.title || '', hint: it.hint || '' }));
     }
 
-    async function loadFromGitHub(force) {
-        // 편집 중이거나 저장 안 된 변경이 있으면 덮어쓰지 않음(수동 새로고침 제외)
-        if (!force && (dirty || document.body.classList.contains('editing'))) return;
-        try {
-            const res = await fetch(API + '?ref=' + GH.branch, { headers: ghHeaders(true), cache: 'no-store' });
-            if (res.status === 404) { // 파일이 아직 없음 → 임베드 기본값 사용
-                if (!data.items.length) { ingest({ items: FALLBACK_ITEMS, subtitle: FALLBACK_SUB }); applyMeta(); render(); }
-                currentSha = null;
-                return;
-            }
-            if (res.status === 403) { console.warn('GitHub API rate limit'); return; }
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const meta = await res.json();
-            currentSha = meta.sha;
-            const json = JSON.parse(b64ToUtf8(meta.content));
-            ingest(json);
-            applyMeta(); render(); setDirty(false);
-        } catch (e) {
-            console.warn('GitHub load 실패, 폴백 사용:', e);
-            if (!data.items.length) {
-                await loadFallback();
-            }
-        }
-    }
+    // ---------- 초기 시드 데이터 ----------
+    const SEED = {
+        title: '문서 검수 체크리스트',
+        subtitle: '기술문서 발행 전 최종 검수 항목입니다. 각 항목을 확인한 뒤 체크해 주세요.',
+        items: [
+            { id: 'typo', title: '오타, 문법 확인', hint: '' },
+            { id: 'case-rule', title: 'Figure, Title 대·소문자 규칙 확인', hint: '' },
+            { id: 'unit', title: '단위 오류 확인', hint: '' },
+            { id: 'toc', title: 'TOC, LOF, LOT TM 및 넘버링 깨짐 확인', hint: '' },
+            { id: 'heading', title: 'Heading 확인', hint: '' },
+            { id: 'team-rule', title: '팀 내부 문서 규칙 확인', hint: 'Preface, AFM Main System, AFM Core 등' },
+            { id: 'serial-date', title: '시리얼 넘버, 날짜 확인', hint: '' },
+            { id: 'miswrite', title: '내용 오기재 확인', hint: 'Ctrl + C, Ctrl + V 흔적 제거' },
+            { id: 'model-name', title: '모델명 확인', hint: '' },
+            { id: 'price-list', title: 'Price list에서 Available Option 확인', hint: '' },
+            { id: 'raw-data', title: 'Raw Data와 비교하여 미적용 내용 확인', hint: '전달받은 메일 또는 자료 기준' },
+            { id: 'photo-stp', title: '실제 출고 사진과 STP 파일 교차 확인', hint: '장비·제품일 경우' },
+            { id: 'optics-cover', title: 'Optics Cover 제거 확인', hint: '산업용 장비의 경우' }
+        ]
+    };
 
-    async function loadFallback() {
-        // GitHub API 실패 시(예: file://) 상대경로 fetch → 그마저 실패하면 임베드값
+    async function seedData() {
+        // checklist.json 이 있으면 그걸로, 없으면 내장 SEED
         try {
             const res = await fetch('checklist.json', { cache: 'no-store' });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            ingest(await res.json());
-        } catch (e) {
-            ingest({ items: FALLBACK_ITEMS, subtitle: FALLBACK_SUB });
-        }
-        applyMeta(); render();
+            if (res.ok) return await res.json();
+        } catch (e) { /* ignore */ }
+        return SEED;
     }
-
-    async function publish() {
-        const token = getToken();
-        if (!token) {
-            toast('먼저 GitHub 토큰을 설정하세요. (열쇠 아이콘)', 'warning');
-            $('settings-btn').click();
-            return;
-        }
-        const btn = $('btn-publish');
-        const original = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> 저장 중…';
-        try {
-            const out = { title: data.title, subtitle: data.subtitle, items: data.items };
-            const body = {
-                message: '체크리스트 업데이트 (' + data.items.length + '개 항목)',
-                content: utf8ToB64(JSON.stringify(out, null, 2) + '\n'),
-                branch: GH.branch
-            };
-            if (currentSha) body.sha = currentSha;
-            const res = await fetch(API, { method: 'PUT', headers: { ...ghHeaders(true), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            if (res.status === 409) { // sha 충돌 → 다른 사람이 먼저 저장함
-                toast('다른 사람이 먼저 저장했습니다. 새로고침 후 다시 시도하세요.', 'error');
-                return;
-            }
-            if (res.status === 401 || res.status === 403) {
-                toast('토큰이 유효하지 않거나 권한이 없습니다. (Contents: Read and write 필요)', 'error');
-                return;
-            }
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const result = await res.json();
-            currentSha = result.content.sha;
-            setDirty(false);
-            document.body.classList.remove('editing');
-            $('edit-toggle').classList.remove('active');
-            toast('GitHub에 저장했습니다. 잠시 후 팀원에게도 반영됩니다.', 'success');
-        } catch (e) {
-            toast('저장 실패: ' + e.message, 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = original;
-            lucide.createIcons({ nameAttr: 'data-lucide' });
-        }
-    }
-    $('btn-publish').addEventListener('click', publish);
-
-    // 수동 새로고침
-    $('refresh-btn').addEventListener('click', async () => {
-        if (dirty && !confirm('저장하지 않은 변경이 있습니다. 새로고침하면 사라집니다. 계속할까요?')) return;
-        $('refresh-btn').classList.add('active');
-        await loadFromGitHub(true);
-        setTimeout(() => $('refresh-btn').classList.remove('active'), 400);
-        toast('최신 내용을 가져왔습니다.', 'success');
-    });
-
-    // 자동 새로고침 (보이는 동안, 편집/미저장 아닐 때만)
-    function startPolling() {
-        stopPolling();
-        pollTimer = setInterval(() => {
-            if (document.hidden) return;
-            loadFromGitHub(false);
-        }, POLL_MS);
-    }
-    function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadFromGitHub(false); });
-
-    // 미저장 이탈 경고
-    window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-
-    // ---------- 임베드 폴백 데이터 ----------
-    const FALLBACK_SUB = '기술문서 발행 전 최종 검수 항목입니다. 각 항목을 확인한 뒤 체크해 주세요.';
-    const FALLBACK_ITEMS = [
-        { id: 'typo', title: '오타, 문법 확인', hint: '' },
-        { id: 'case-rule', title: 'Figure, Title 대·소문자 규칙 확인', hint: '' },
-        { id: 'unit', title: '단위 오류 확인', hint: '' },
-        { id: 'toc', title: 'TOC, LOF, LOT TM 및 넘버링 깨짐 확인', hint: '' },
-        { id: 'heading', title: 'Heading 확인', hint: '' },
-        { id: 'team-rule', title: '팀 내부 문서 규칙 확인', hint: 'Preface, AFM Main System, AFM Core 등' },
-        { id: 'serial-date', title: '시리얼 넘버, 날짜 확인', hint: '' },
-        { id: 'miswrite', title: '내용 오기재 확인', hint: 'Ctrl + C, Ctrl + V 흔적 제거' },
-        { id: 'model-name', title: '모델명 확인', hint: '' },
-        { id: 'price-list', title: 'Price list에서 Available Option 확인', hint: '' },
-        { id: 'raw-data', title: 'Raw Data와 비교하여 미적용 내용 확인', hint: '전달받은 메일 또는 자료 기준' },
-        { id: 'photo-stp', title: '실제 출고 사진과 STP 파일 교차 확인', hint: '장비·제품일 경우' },
-        { id: 'optics-cover', title: 'Optics Cover 제거 확인', hint: '산업용 장비의 경우' }
-    ];
 
     // ---------- Init ----------
     $('current-year').textContent = new Date().getFullYear();
     loadChecks();
-    reflectTokenState();
-    setDirty(false);
-    (async () => {
-        await loadFromGitHub(true);
-        if (!data.items.length) await loadFallback();
-        startPolling();
-    })();
+    setStatus();
+
+    if (configured) {
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+            dbRef = ref(db, DB_PATH);
+            onValue(dbRef, async (snap) => {
+                const val = snap.val();
+                if (!val || !Array.isArray(val.items) || val.items.length === 0) {
+                    // 최초 실행: 시드 데이터로 초기화
+                    const seed = await seedData();
+                    set(dbRef, seed).catch(err => toast('초기화 실패: ' + err.message, 'error'));
+                    return;
+                }
+                ingest(val);
+                applyMeta();
+                render();
+            }, (err) => {
+                toast('실시간 연결 오류: ' + err.message + ' — 보안 규칙을 확인하세요.', 'error');
+            });
+        } catch (e) {
+            toast('Firebase 초기화 실패: ' + e.message, 'error');
+        }
+    } else {
+        // 로컬 모드: 저장된 로컬 데이터 → checklist.json → 내장 SEED
+        (async () => {
+            const local = localStorage.getItem(LOCAL_KEY);
+            if (local) { try { ingest(JSON.parse(local)); applyMeta(); render(); return; } catch (e) {} }
+            ingest(await seedData());
+            applyMeta(); render();
+        })();
+    }
     </script>
 </body>
 </html>
